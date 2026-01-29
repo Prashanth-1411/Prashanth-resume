@@ -1,0 +1,272 @@
+:root {
+    --primary-color: #4169E1;
+    /* Royal Blue */
+    --text-color: #333;
+    --text-muted: #666;
+    --bg-color: #fff;
+    --border-color: #ddd;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    background-color: #e0e0e0;
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    padding: 40px 20px;
+    line-height: 1.6;
+}
+
+.resume-container {
+    background-color: var(--bg-color);
+    width: 100%;
+    max-width: 900px;
+    /* Standard A4ish width */
+    padding: 50px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Header */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 25px;
+}
+
+.header-left h1 {
+    font-size: 32px;
+    font-weight: 900;
+    color: var(--text-color);
+    line-height: 1.1;
+    text-transform: uppercase;
+}
+
+.header-left .lastname {
+    color: var(--text-color);
+    /* Kept standard black/dark grey as per image, or change to primary */
+}
+
+.header-left h2 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+    margin-top: 5px;
+    text-transform: uppercase;
+}
+
+.header-right {
+    text-align: right;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.contact-item {
+    margin-bottom: 4px;
+}
+
+.contact-item .icon {
+    color: var(--primary-color);
+    margin-right: 5px;
+}
+
+.divider {
+    border: 0;
+    border-top: 1px solid var(--border-color);
+    margin: 25px 0;
+}
+
+/* Section Headings */
+.section-title {
+    font-size: 14px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--text-color);
+    margin-bottom: 15px;
+}
+
+.section-content {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+/* Experience Layout */
+.experience-item {
+    display: flex;
+    margin-bottom: 20px;
+}
+
+.experience-item .left-col {
+    width: 25%;
+    padding-right: 20px;
+}
+
+.experience-item .right-col {
+    width: 75%;
+}
+
+.date-range {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-color);
+}
+
+.job-title {
+    font-size: 15px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text-color);
+    margin-bottom: 2px;
+}
+
+.company-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    text-transform: uppercase;
+    /* or italic */
+}
+
+.job-details {
+    list-style: none;
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+.job-details li {
+    margin-bottom: 5px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.job-details li::before {
+    content: "•";
+    position: absolute;
+    left: 0;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Two Column Layout */
+.two-col-section {
+    display: flex;
+    justify-content: space-between;
+}
+
+.column {
+    width: 47%;
+}
+
+/* Education */
+.education-item {
+    margin-bottom: 15px;
+}
+
+.edu-date {
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--text-color);
+    margin-bottom: 2px;
+}
+
+.degree {
+    font-size: 13px;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--text-color);
+}
+
+.school {
+    font-size: 13px;
+    color: var(--text-muted);
+}
+
+/* Skills Bars */
+.skill-bar {
+    margin-bottom: 12px;
+}
+
+.skill-name {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 4px;
+}
+
+.bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: #eee;
+    border-radius: 3px;
+}
+
+.bar-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    /* Royal Blue */
+    border-radius: 3px;
+}
+
+/* Print */
+@media print {
+    body {
+        background-color: white;
+        padding: 0;
+    }
+
+    .resume-container {
+        box-shadow: none;
+        padding: 40px;
+        max-width: 100%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .resume-container {
+        padding: 20px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .header-right {
+        text-align: left;
+        margin-top: 15px;
+    }
+
+    .experience-item {
+        flex-direction: column;
+    }
+
+    .experience-item .left-col {
+        width: 100%;
+        margin-bottom: 5px;
+    }
+
+    .experience-item .right-col {
+        width: 100%;
+    }
+
+    .two-col-section {
+        flex-direction: column;
+    }
+
+    .column {
+        width: 100%;
+        margin-bottom: 25px;
+    }
+}
